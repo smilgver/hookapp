@@ -1,0 +1,14 @@
+# Only the files listed here are ever shared. Settings, backups and other sounds stay on this PC.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/CLAUDE.md
+!/build.ps1
+!/setup.ps1
+!/hookapp-icon.png
+!/src/
+!/sounds/
+/sounds/*
+!/sounds/Developer Pack/

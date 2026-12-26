@@ -1,0 +1,41 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Import folders" Width="560" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+ Background="#F7F6F3" FontFamily="Segoe UI" FontSize="14" Foreground="#2B2A27" UseLayoutRounding="True">
+ <StackPanel Margin="20">
+  <Border Style="{StaticResource Card}">
+   <StackPanel>
+    <DockPanel>
+     <Button x:Name="Compare" DockPanel.Dock="Right" Content="Compare" VerticalAlignment="Top" Margin="12,0,0,0" IsEnabled="False"/>
+     <TextBlock x:Name="Summary" TextWrapping="Wrap" Text="Reading the file…"/>
+    </DockPanel>
+    <ProgressBar x:Name="Progress" Height="6" Margin="0,10,0,0" IsIndeterminate="True"/>
+   </StackPanel>
+  </Border>
+  <StackPanel x:Name="Details" Visibility="Collapsed" Margin="0,0,0,12">
+   <ListBox x:Name="Sounds" Height="300" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Sounds">
+    <ListBox.ItemTemplate><DataTemplate>
+     <DockPanel>
+      <CheckBox IsChecked="{Binding Take}" IsEnabled="{Binding CanTake}" VerticalAlignment="Center" Margin="0,0,8,0" AutomationProperties.Name="{Binding Name}"/>
+      <TextBlock DockPanel.Dock="Right" Text="{Binding Note}" Foreground="#6B675E" FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0" MaxWidth="230" TextTrimming="CharacterEllipsis" ToolTip="{Binding Note}"/>
+      <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+     </DockPanel>
+    </DataTemplate></ListBox.ItemTemplate>
+   </ListBox>
+   <WrapPanel Margin="0,8,0,0">
+    <Button x:Name="PlayTheirs" Content="Play theirs" Margin="0,0,8,0" IsEnabled="False"/>
+    <Button x:Name="PlayMine" Content="Play mine" Margin="0,0,8,0" IsEnabled="False"/>
+    <Button x:Name="Stop" Content="Stop"/>
+   </WrapPanel>
+  </StackPanel>
+  <DockPanel x:Name="Clash" Visibility="Collapsed" Margin="0,0,0,14">
+   <TextBlock Text="When the name is the same but the sound isn't:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+   <ComboBox x:Name="ClashChoice" SelectedIndex="0" AutomationProperties.Name="When the name is the same but the sound is different">
+    <ComboBoxItem Content="Keep both"/><ComboBoxItem Content="Replace mine"/>
+   </ComboBox>
+  </DockPanel>
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+   <Button x:Name="Import" Content="Import" IsDefault="True" IsEnabled="False" Margin="0,0,8,0"/>
+   <Button x:Name="Close" Content="Close" IsCancel="True"/>
+  </StackPanel>
+ </StackPanel>
+</Window>

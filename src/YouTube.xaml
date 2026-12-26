@@ -1,0 +1,70 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Import from YouTube" Width="500" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+ Background="#F7F6F3" FontFamily="Segoe UI" FontSize="14" Foreground="#2B2A27" UseLayoutRounding="True">
+ <StackPanel Margin="20">
+  <Border Style="{StaticResource Card}">
+   <StackPanel>
+    <StackPanel x:Name="LinkPart" Margin="0,0,0,8">
+    <TextBlock Text="YouTube link" FontWeight="SemiBold" Margin="0,0,0,6"/>
+    <DockPanel>
+     <Button x:Name="Get" DockPanel.Dock="Right" Content="Get sound" Margin="8,0,0,0"/>
+     <Button x:Name="Paste" DockPanel.Dock="Right" Content="Paste" Margin="8,0,0,0" ToolTip="Paste the link you copied"/>
+     <TextBox x:Name="Link" AutomationProperties.Name="YouTube link"/>
+    </DockPanel>
+    </StackPanel>
+    <ProgressBar x:Name="Progress" Height="6" Margin="0,2,0,8" Visibility="Collapsed"/>
+    <TextBlock x:Name="Status" Style="{StaticResource Hint}" Text="Use videos you made, or have permission to reuse."/>
+   </StackPanel>
+  </Border>
+  <Border x:Name="Options" Style="{StaticResource Card}" IsEnabled="False">
+   <StackPanel>
+    <RadioButton x:Name="Whole" Content="Use the whole clip" GroupName="cut" IsChecked="True" Margin="0,0,0,8"/>
+    <RadioButton x:Name="Part" Content="Use only a part" GroupName="cut"/>
+    <StackPanel x:Name="Range" Orientation="Horizontal" Margin="20,8,0,0">
+     <TextBlock Text="From" VerticalAlignment="Center" Margin="0,0,8,0"/>
+     <TextBox x:Name="From" Width="84" Text="0:00:000" AutomationProperties.Name="From"/>
+     <TextBlock Text="to" VerticalAlignment="Center" Margin="10,0"/>
+     <TextBox x:Name="To" Width="84" Text="0:05:000" AutomationProperties.Name="To"/>
+     <TextBlock Style="{StaticResource Hint}" Text="min:sec:milsec" VerticalAlignment="Center" Margin="10,0,0,0"/>
+    </StackPanel>
+    <TextBlock x:Name="RangeProblem" Style="{StaticResource Problem}" Margin="20,6,0,0"/>
+    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+     <CheckBox x:Name="FadeIn" Content="Fade in" Width="110" VerticalAlignment="Center" VerticalContentAlignment="Center"/>
+     <TextBox x:Name="FadeInTime" Width="50" Text="1" AutomationProperties.Name="Fade in length in seconds"/>
+     <TextBlock Style="{StaticResource Hint}" Text="seconds" VerticalAlignment="Center" Margin="8,0,0,0"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+     <CheckBox x:Name="FadeOut" Content="Fade out" Width="110" VerticalAlignment="Center" VerticalContentAlignment="Center"/>
+     <TextBox x:Name="FadeOutTime" Width="50" Text="1" AutomationProperties.Name="Fade out length in seconds"/>
+     <TextBlock Style="{StaticResource Hint}" Text="seconds" VerticalAlignment="Center" Margin="8,0,0,0"/>
+    </StackPanel>
+    <TextBlock x:Name="FadeProblem" Style="{StaticResource Problem}" Margin="0,6,0,0"/>
+    <DockPanel Margin="0,14,0,0">
+     <TextBlock Text="Volume" Width="110" VerticalAlignment="Center"/>
+     <TextBlock x:Name="LoudnessText" DockPanel.Dock="Right" Text="100%" Width="44" TextAlignment="Right" VerticalAlignment="Center"/>
+     <Slider x:Name="Loudness" Minimum="5" Maximum="300" Value="100" TickFrequency="5" IsSnapToTickEnabled="True" SmallChange="5" LargeChange="25" IsMoveToPointEnabled="True" VerticalAlignment="Center" AutomationProperties.Name="Volume of this sound"/>
+    </DockPanel>
+    <TextBlock Style="{StaticResource Hint}" Margin="110,2,0,0" Text="100% keeps the volume it has now."/>
+    <WrapPanel Margin="0,14,0,16">
+     <Button x:Name="Listen" Content="Listen" Margin="0,0,8,0"/>
+     <Button x:Name="Stop" Content="Stop"/>
+    </WrapPanel>
+    <Grid>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="70"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="8"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <TextBlock Text="Name" VerticalAlignment="Center"/>
+     <TextBox x:Name="SoundName" Grid.Column="1" AutomationProperties.Name="Name"/>
+     <TextBlock x:Name="NameProblem" Grid.Row="1" Grid.Column="1" Style="{StaticResource Problem}" Margin="0,4,0,0"/>
+     <TextBlock Text="Folder" Grid.Row="3" VerticalAlignment="Center"/>
+     <ComboBox x:Name="Folder" Grid.Row="3" Grid.Column="1" AutomationProperties.Name="Folder"/>
+    </Grid>
+   </StackPanel>
+  </Border>
+  <DockPanel LastChildFill="False">
+   <Button x:Name="Update" DockPanel.Dock="Left" Content="Update YouTube tool" ToolTip="Try this if YouTube imports stop working"/>
+   <Button x:Name="Close" DockPanel.Dock="Right" Content="Close" IsCancel="True" Margin="8,0,0,0"/>
+   <Button x:Name="SaveCopy" DockPanel.Dock="Right" Content="Save as a copy" IsEnabled="False" Visibility="Collapsed" Margin="8,0,0,0"/>
+   <Button x:Name="SaveSound" DockPanel.Dock="Right" Content="Save sound" IsEnabled="False"/>
+  </DockPanel>
+ </StackPanel>
+</Window>

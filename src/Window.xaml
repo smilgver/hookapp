@@ -1,0 +1,93 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Hookapp" Width="900" SizeToContent="Height" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+ Background="#F7F6F3" FontFamily="Segoe UI" FontSize="14" Foreground="#2B2A27" UseLayoutRounding="True">
+ <ScrollViewer VerticalScrollBarVisibility="Auto">
+ <StackPanel Margin="20">
+  <Border Style="{StaticResource Card}">
+   <DockPanel>
+    <Button x:Name="Connect" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+    <TextBlock x:Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/>
+   </DockPanel>
+  </Border>
+  <Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Card}">
+   <StackPanel>
+    <CheckBox x:Name="FOn" Content="Final response" FontWeight="SemiBold" FontSize="15" VerticalContentAlignment="Center"/>
+    <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,12" Text="Plays when Claude is done and it's your turn. If Claude's helpers are still working, it waits for them."/>
+    <StackPanel x:Name="FBox">
+     <DockPanel>
+      <Button x:Name="FTest" DockPanel.Dock="Right" Content="Play" Margin="8,0,0,0" AutomationProperties.Name="Final response: play"/>
+      <ComboBox x:Name="FSound" AutomationProperties.Name="Final response: sound"/>
+     </DockPanel>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+  <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource Card}">
+   <StackPanel>
+    <CheckBox x:Name="ROn" Content="Every response" FontWeight="SemiBold" FontSize="15" VerticalContentAlignment="Center"/>
+    <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,12" Text="Each message Claude writes, including updates while it is still working."/>
+    <StackPanel x:Name="RBox">
+     <ComboBox x:Name="RWhen" AutomationProperties.Name="Every response: when to play"/>
+     <DockPanel Margin="0,8,0,0">
+      <Button x:Name="RTest" DockPanel.Dock="Right" Content="Play" Margin="8,0,0,0" AutomationProperties.Name="Every response: play"/>
+      <ComboBox x:Name="RSound" AutomationProperties.Name="Every response: sound"/>
+     </DockPanel>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+  <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}">
+   <StackPanel>
+    <CheckBox x:Name="POn" Content="Claude needs permission" FontWeight="SemiBold" FontSize="15" VerticalContentAlignment="Center"/>
+    <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,12" Text="Plays when Claude has been waiting about 6 seconds for you to allow something. If you answer sooner, it stays silent."/>
+    <StackPanel x:Name="PBox">
+     <DockPanel>
+      <Button x:Name="PTest" DockPanel.Dock="Right" Content="Play" Margin="8,0,0,0" AutomationProperties.Name="Claude needs permission: play"/>
+      <ComboBox x:Name="PSound" AutomationProperties.Name="Claude needs permission: sound"/>
+     </DockPanel>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+  <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Card}">
+   <StackPanel>
+    <CheckBox x:Name="XOn" Content="Claude failed" FontWeight="SemiBold" FontSize="15" VerticalContentAlignment="Center"/>
+    <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,12" Text="Plays when an error stops Claude, such as a lost connection or a usage limit. It replaces the final response sound."/>
+    <StackPanel x:Name="XBox">
+     <DockPanel>
+      <Button x:Name="XTest" DockPanel.Dock="Right" Content="Play" Margin="8,0,0,0" AutomationProperties.Name="Claude failed: play"/>
+      <ComboBox x:Name="XSound" AutomationProperties.Name="Claude failed: sound"/>
+     </DockPanel>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+  <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource Card}">
+   <StackPanel>
+    <DockPanel>
+     <Button x:Name="Stop" DockPanel.Dock="Right" Content="Stop sound"/>
+     <TextBlock Text="Volume" VerticalAlignment="Center" Margin="0,0,12,0"/>
+     <Slider x:Name="Volume" Minimum="0" Maximum="100" VerticalAlignment="Center" Margin="0,0,16,0" AutomationProperties.Name="Volume"/>
+    </DockPanel>
+    <CheckBox x:Name="CutLong" Content="Stop long sounds after 10 seconds" Margin="0,10,0,0" VerticalContentAlignment="Center"/>
+   </StackPanel>
+  </Border>
+  <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource Card}">
+   <StackPanel>
+    <TextBlock Text="Your sounds" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
+    <DockPanel Margin="0,0,0,10">
+     <TextBlock Text="Save new sounds in" VerticalAlignment="Center" Margin="0,0,10,0"/>
+     <ComboBox x:Name="AddTo" AutomationProperties.Name="Save new sounds in"/>
+    </DockPanel>
+    <WrapPanel>
+     <Button x:Name="Import" Content="Import MP3…" Margin="0,0,8,0"/>
+     <Button x:Name="YouTube" Content="From YouTube…" Margin="0,0,8,0"/>
+     <Button x:Name="Organize" Content="Organize…"/>
+    </WrapPanel>
+   </StackPanel>
+  </Border>
+  </Grid>
+  <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8" Text="Tip: open a sound list and right-click any sound to hear it."/>
+  <TextBlock Style="{StaticResource Hint}" Text="“Starts writing” only plays early in the terminal version of Claude Code. The Claude desktop app reports a message once it's fully written, so the sound plays then."/>
+ </StackPanel>
+ </ScrollViewer>
+</Window>
